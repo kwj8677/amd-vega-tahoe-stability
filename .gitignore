@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.aml
+*.hex
+*.efi
+*.kext/
+*.zip
+*.log
+*.panic
+*.pcap
+*.pcapng
+*.plist
+*.dSYM/
+EFI/

@@ -1,0 +1,16 @@
+# Observation only. Partial transcription, never an OpenCore input.
+[platform]
+model = "ASUS VivoBook X512DA"
+bios = "318"
+cpu = "Ryzen 5 3500U"
+graphics = "Vega 8"
+system = "Tahoe 26.7.4"
+build = "25G429"
+opencore = "1.0.8"
+
+[screen]
+graphics_release = "NootedRed v1.0.0-pre-release.4"
+boot_argument_delta = "-NRedDisplayFix"
+csr_active_config_data_hex = "430A0000"
+DummyPowerManagement = true
+disabled = ["AMDRyzenCPUPowerManagement", "SMCAMDProcessor"]
