@@ -1,0 +1,29 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify source and reproduce examples
+        run: |
+          python -m compileall -q tools tests
+          python -m unittest discover -s tests
+          python tools/pressure.py --dry-run --mib 14336 --workers 8 --rounds 3 --seconds 60 --extreme
+          python tools/pressure.py --run --mib 16 --workers 2 --seconds 1
+          python tools/timer.py
+          printf '%s\n' 'panic(cpu 4 caller 0x0): Uninterruptible processor(s): CPU bitmap: 0x88, NMIPI acks: 0x0' | python tools/panic.py
+          python tests/publication.py
