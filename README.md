@@ -6,6 +6,7 @@
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-295b89)](https://github.com/acidanthera/OpenCorePkg/releases)
 [![NootedRed](https://img.shields.io/badge/NootedRed_fork-pre.4-8538ac)](https://github.com/steve12311/NootedRed/releases/tag/v1.0.0-pre-release.4)
 [![MIT](https://img.shields.io/badge/license-MIT-21735e)](LICENSE)
+[![CI](https://github.com/kwj8677/amd-vega-tahoe-stability/actions/workflows/ci.yml/badge.svg)](https://github.com/kwj8677/amd-vega-tahoe-stability/actions/workflows/ci.yml)
 [![한국어](https://img.shields.io/badge/docs-KO-315898)](README.ko.md)
 
 [Full investigation](docs/deep-root-cause-analysis.md) · [한국어](README.ko.md) · [v1.0.0](CHANGELOG.md)
