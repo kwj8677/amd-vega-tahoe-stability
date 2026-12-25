@@ -33,4 +33,6 @@ For another board start from its own disassembly. Trace the controller address, 
 
 Require supervised recovery that works during sleep. Compare baseline, isolated change and restored baseline. Pair the last OFF request with the earliest ON read for both controllers. An unchanged 0x0103 and a blank wake reason fail the policy test. Require a single sustained sleep interval of at least 90 seconds by the clock difference, intentional wake and working input, panel and USB on return. No such live trial of this pair has occurred.
 
+Later live trials and the Bluetooth teardown path are in [S3 sleep and Bluetooth follow-up](sleep-bluetooth.md).
+
 [Full investigation](deep-root-cause-analysis.md) · [Documentation](README.md)

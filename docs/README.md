@@ -4,6 +4,8 @@
 
 **[Deep root cause analysis](deep-root-cause-analysis.md)** follows a shootdown through the kernel, traces a USB transfer to the first missing observation and evaluates firmware wake methods. Includes five falsifiable experiments and a 15-report denominator.
 
+**[S3 sleep and Bluetooth follow-up](sleep-bluetooth.md)** records the PME-disabled XHCI sleep trials, the daemon crash timeline, a no-popup workaround that passed twice and the later read-only teardown analysis.
+
 | Task | Method | Offline artifact |
 | --- | --- | --- |
 | Compare builds | [Run ledger](screen.md) | [Partial settings](../reference/screen.toml) |
@@ -11,6 +13,7 @@
 | Read a timeout | [Panic anatomy](panic.md) | [CPU parser](../tools/panic.py) |
 | Check clock units | [Integer derivation](timer.md) | [Calculator](../tools/timer.py) |
 | Evaluate wake policy | [Firmware scope](wake.md) | [X512DA ASL](../reference/X1PRW.dsl) |
+| Sleep and built-in Bluetooth | [S3 follow-up](sleep-bluetooth.md) | Timing bounds and transition table |
 | Diagnose asymmetric traffic | [Ingress experiment](wired.md) | Local and peer counts |
 
 [Submit an observation](../CONTRIBUTING.md)

@@ -187,7 +187,7 @@ tests/               단위 시험과 공개 전 검사
 
 - [패닉 15건과 실험 설계 5개](docs/deep-root-cause-analysis.md)
 - [부하 시험과 중단 조건](docs/pressure.md) · [패닉 판독](docs/panic.md) · [타이머 계산](docs/timer.md)
-- [절전](docs/wake.md) · [유선랜](docs/wired.md) · [전체 문서](docs/README.md)
+- [절전](docs/wake.md) · [S3 수면과 블루투스 후속 분석](docs/sleep-bluetooth.md) · [유선랜](docs/wired.md) · [전체 문서](docs/README.md)
 
 ## 기여 프로젝트와 출처
 

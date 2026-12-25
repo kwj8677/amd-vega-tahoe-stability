@@ -1,5 +1,9 @@
 # Release notes
 
+## Field update · 2026-12-25
+
+- Added [S3 sleep and Bluetooth follow-up](docs/sleep-bluetooth.md): PME-disabled XHCI sleep trials (151 s and 149 s), daemon crash timeline, a no-popup workaround passing twice, and the read-only analysis separating host USB teardown from a claimed hardware power loss.
+
 ## v1.0.0 · 2026-12-25
 
 First public source release for AMD Ryzen Vega on Tahoe.

@@ -187,7 +187,7 @@ Include both successes and failures, boot count, completed work and the next-boo
 
 - [Investigation · 15 panics and five experiments](docs/deep-root-cause-analysis.md)
 - [Pressure and stop rules](docs/pressure.md) · [Panic parser](docs/panic.md) · [Timer math](docs/timer.md)
-- [Wake](docs/wake.md) · [USB Ethernet](docs/wired.md) · [All docs](docs/README.md)
+- [Wake](docs/wake.md) · [S3 sleep and Bluetooth follow-up](docs/sleep-bluetooth.md) · [USB Ethernet](docs/wired.md) · [All docs](docs/README.md)
 
 ## Credits and acknowledgements
 
