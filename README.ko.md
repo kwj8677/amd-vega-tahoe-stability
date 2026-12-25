@@ -77,7 +77,9 @@ flowchart TD
 > [!IMPORTANT]
 > 통과 구성별 **n=2**야. 포크 바이너리와 화면 인자, SIP 값을 함께 바꿔 개별 효과는 몰라. 앞서 00000000에서 DisplayFix를 썼을 때 WindowServer가 서명 위반으로 강제 종료됐어. 30분 이상 연속 검증은 남아 있어.
 >
-> 절전 문제는 남아 있어. SSDT-X1PRW는 정적 검토만 했고 실제 S3는 미검증이야. en0 첫 스위치 수신과 OpenCore 계수 차이가 패닉을 일으켰는지도 확인 전이야.
+> SSDT-X1PRW는 정적 검토만 했고 실제 S3는 미검증이야. en0 첫 스위치 수신과 OpenCore 계수 차이가 패닉을 일으켰는지도 확인 전이야.
+
+**S3 실기 기록 · 2026-12-26** · 65차에서 조기 기상이 멈췄고 RTC로 151초, 149초 만에 깨어났어. 67b에서 블루투스를 껐다 켜는 방법은 두 번 통과했어. XHC1 복원에 성공해도 허브 연결은 끊겼어. 빠른 재시작 시험에선 기상 후 약 3.3–3.5초 만에 스캔했지만 75차는 새 데몬이 스캔했어. 배터리에서만 동작하는 가드는 모의 시험을 통과했고 실제 덮개 수면은 미검증이야. [70–76차 실측](docs/sleep-bluetooth-rounds.md)
 
 **실패 지점** · 로컬 빌드는 103.591초에 `pmap.c:3101` IPI 타임아웃과 CPU 4의 NMIPI TLB 응답 지연이 잡혔어. 공식 빌드는 pid 0 `kernel_task`에서 CPU 2 TLB 타임아웃과 CPU 0·5 스핀락 타임아웃이 함께 남았어. [스택과 복구 순서](docs/screen.md)
 
@@ -187,7 +189,7 @@ tests/               단위 시험과 공개 전 검사
 
 - [패닉 15건과 실험 설계 5개](docs/deep-root-cause-analysis.md)
 - [부하 시험과 중단 조건](docs/pressure.md) · [패닉 판독](docs/panic.md) · [타이머 계산](docs/timer.md)
-- [절전](docs/wake.md) · [S3 수면과 블루투스 후속 분석](docs/sleep-bluetooth.md) · [유선랜](docs/wired.md) · [전체 문서](docs/README.md)
+- [절전](docs/wake.md) · [S3 수면과 블루투스 후속 분석](docs/sleep-bluetooth.md) · [70–76차 실측](docs/sleep-bluetooth-rounds.md) · [유선랜](docs/wired.md) · [전체 문서](docs/README.md)
 
 ## 기여 프로젝트와 출처
 

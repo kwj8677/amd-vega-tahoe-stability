@@ -77,7 +77,9 @@ Peak touched per wave was 12,884,901,888 B. Fork 1 stored 507,767 compressor pag
 > [!IMPORTANT]
 > **n=2** per passing configuration. The fork binary, display argument and SIP mask changed together. Their individual effects remain unknown. Earlier DisplayFix with 00000000 triggered WindowServer code-signing kills. Sustained validation ≥30 minutes is pending.
 >
-> Sleep remains unresolved. SSDT-X1PRW has static evidence only, live S3 pending. Wired en0 ingress at the first switch is unverified. The OpenCore coefficient mismatch has no demonstrated causal link to panics.
+> SSDT-X1PRW has static evidence only, live S3 pending. Wired en0 ingress at the first switch is unverified. The OpenCore coefficient mismatch has no demonstrated causal link to panics.
+
+**S3 field update · 2026-12-26** · Round 65 stopped early wake in two RTC trials (151 s and 149 s). The 67b Bluetooth Off → On workaround passed twice. Even a successful XHC1 restore lost the hub. Faster scans took about 3.3–3.5 s from wake. In round 75 a replacement daemon did the scanning. The battery-only guard passed a harness test, with lid-close S3 still pending. [Rounds 70–76](docs/sleep-bluetooth-rounds.md)
 
 **Failure fingerprints** · The local 103.591 s IPI timeout at `pmap.c:3101` captured a CPU 4 NMIPI TLB flush timeout during GPU recovery. Upstream hit a CPU 2 TLB flush timeout with spinlock timeouts on CPUs 0 and 5 in pid 0 `kernel_task`. [Stack and recovery chronology](docs/screen.md)
 
@@ -187,7 +189,7 @@ Include both successes and failures, boot count, completed work and the next-boo
 
 - [Investigation · 15 panics and five experiments](docs/deep-root-cause-analysis.md)
 - [Pressure and stop rules](docs/pressure.md) · [Panic parser](docs/panic.md) · [Timer math](docs/timer.md)
-- [Wake](docs/wake.md) · [S3 sleep and Bluetooth follow-up](docs/sleep-bluetooth.md) · [USB Ethernet](docs/wired.md) · [All docs](docs/README.md)
+- [Wake](docs/wake.md) · [S3 sleep and Bluetooth follow-up](docs/sleep-bluetooth.md) · [Rounds 70–76](docs/sleep-bluetooth-rounds.md) · [USB Ethernet](docs/wired.md) · [All docs](docs/README.md)
 
 ## Credits and acknowledgements
 

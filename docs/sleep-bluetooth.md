@@ -6,6 +6,8 @@ Short S3 sleep works with the PCI PME-disabled XHCI patch. A clean return of the
 
 No boot image, patch binary or extracted Apple code is published here. Keep full logs and machine-specific identifiers local.
 
+[Continue to rounds 70–76](sleep-bluetooth-rounds.md) · 2026-12-26
+
 ## Result in one table
 
 | Question | Observed | Scope of the claim |
@@ -16,6 +18,9 @@ No boot image, patch binary or extracted Apple code is published here. Keep full
 | Does the internal Bluetooth daemon survive wake without the workaround? | **No** — 24 crash reports, mostly about 33 s after wake | Reports with detailed logs; earlier reports lack logs |
 | Does the no-popup Bluetooth workaround pass? | **PASS 2/2** — same daemon PID for 337 s, zero new crash reports at 90 s and 305 s | One login session, two RTC sleeps, about 32 s each |
 | Can normal S3, link retention, fast return, Bluetooth wake and no daemon crash all hold at once? | **Not with the current configuration** | Whether other software alone can achieve it remains open |
+| Can the hub survive controller restore? | E74 returned 0 but the port was disabled 28.002 µs later | [Rounds 73–74](sleep-bluetooth-rounds.md), one restore trial |
+| Can scanning start sooner? | F70, G72 and C75 reached scanning about 3.3–3.5 s after wake | C75 used a new daemon after SIGBUS |
+| Does AC skip Off? | Round 76 passed the notification harness | Physical lid and S3 pending |
 
 ## 1. Wake filter and PME-disabled XHCI
 
@@ -39,12 +44,12 @@ Round 65 instead patched four call sites in `AppleUSBXHCIPCI::enablePCIPowerMana
 
 ## 2. Power-source policy daemon
 
-A separate LaunchDaemon, `local.han281.powermode`, reads the power source every two seconds and applies one of two states:
+A separate LaunchDaemon reads the power source every two seconds and applies one of two states:
 
 - **AC power** — set `SleepDisabled 1` and keep a root `caffeinate -i` child alive, preserving remote access.
 - **Battery power** — terminate that child and set `SleepDisabled 0`, so closing the lid can enter S3.
 
-It runs only on a state change or when its managed child dies. The measured cost was about 0.2% of one core for the Bash loop plus about 1.5% of one core for the polling call. The battery branch, AC return, keep-alive restart and one-line `uninstall` path were exercised; physically unplugging the charger and closing the lid was not.
+On AC it re-checks the managed child. Sleep policy is applied at startup and on power changes. The measured cost was about 0.2% of one core for the Bash loop plus about 1.5% of one core for the polling call. The battery branch, AC return, keep-alive restart and one-line `uninstall` path were exercised; physically unplugging the charger and closing the lid was not.
 
 ## 3. Why `bluetoothd` aborts about 33 seconds after wake
 
@@ -63,7 +68,7 @@ A first workaround app that requested Bluetooth access from a user daemon stoppe
 
 ## 4. No-popup Bluetooth workaround (67b)
 
-A per-user LaunchAgent, `local.han281.bt67b`, subscribes to IOKit sleep notifications. If Bluetooth was On before sleep, it records that state, runs a local Shortcuts Bluetooth action to turn the radio Off so transfers finish and the old ports close, then allows sleep. Six seconds after a wake or sleep-cancel notification it requests Bluetooth On, checks the state and retries up to three times.
+A per-user LaunchAgent subscribes to IOKit sleep notifications. If Bluetooth was On before sleep, it records that state, runs a local Shortcuts Bluetooth action to turn the radio Off so transfers finish and the old ports close, then allows sleep. Six seconds after a wake or sleep-cancel notification it requests Bluetooth On, checks the state and retries up to three times.
 
 The two local WorkflowKit actions are marked local and excluded from sync. The Shortcuts database was backed up before the two actions were added. No EFI, NVRAM, TCC database or OS file was changed. A rollback script targets only the agent and the two actions.
 
@@ -128,13 +133,15 @@ The observed IOService busy interval for the Bluetooth device was **22,199,546 n
 - **Ignoring exception `0x100` would be unsafe.** Reusing a controller state that may be invalid is worse than re-enumerating the port.
 - **Software-only improvement is still possible in principle.** Remove the host halt failure first, verify that saved XHC state and port connect status are valid, and only then retain existing objects. A Bluetooth wake path also needs to block unrequested early wake while passing the chosen input; no live evidence for that exists yet.
 
+The [restore trial and faster reopen variants](sleep-bluetooth-rounds.md) still required re-enumeration. Round 76 now limits the pre-sleep Off action to battery power. The earlier AC trials predate this change.
+
 ## 6. Open measurements
 
 The following are not settled and should not be turned into a hardware verdict:
 
 - Logic-level or current measurement of the hub VDD, Bluetooth module supply, RESET# and USB lines across S3 entry and return.
 - Whether XHC0 can stay untouched while only XHC1 is controlled. The four-site patch changed both controllers.
-- Whether a halt-before-suspend delay, or a save/restore validity check, removes the D and E failures.
+- Whether a halt-before-suspend delay, or an earlier port intervention, removes the D and E failures.
 - Whether the same board under another OS keeps an HID link across S3 and wakes from it.
 - Long-run and repeated cycles, battery sleep, lid-close sleep, login window, other user accounts, and real first key or audio latency.
 - Any other Bluetooth wake wiring. No separate GPIO or EC wake path was found in the table walk, but that is not proof one does not exist.

@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.1.0 · 2026-12-26
+
+- Added [rounds 70–76](docs/sleep-bluetooth-rounds.md). A successful XHC1 restore still left the hub port disabled before Run. Physical power and reset timing remain open.
+- Compared scan times from wake and USB enumeration. The round-75 daemon crash ruled out adoption. The battery-only guard passed simulated checks, with real lid sleep pending.
+- Updated the [baseline](docs/sleep-bluetooth.md), both introductions and the index. Added timing, link and publication checks.
+
 ## Field update · 2026-12-25
 
 - Added [S3 sleep and Bluetooth follow-up](docs/sleep-bluetooth.md): PME-disabled XHCI sleep trials (151 s and 149 s), daemon crash timeline, a no-popup workaround passing twice, and the read-only analysis separating host USB teardown from a claimed hardware power loss.
